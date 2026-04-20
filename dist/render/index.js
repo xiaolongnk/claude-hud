@@ -300,7 +300,9 @@ function renderExpanded(ctx, terminalWidth = null) {
             continue;
         }
         const nextElement = elementOrder[index + 1];
-        if ((element === 'context' && nextElement === 'usage' && !seen.has('usage'))
+        if ((element === 'project' && nextElement === 'context' && !seen.has('context'))
+            || (element === 'context' && nextElement === 'project' && !seen.has('project'))
+            || (element === 'context' && nextElement === 'usage' && !seen.has('usage'))
             || (element === 'usage' && nextElement === 'context' && !seen.has('context'))) {
             seen.add(element);
             seen.add(nextElement);
